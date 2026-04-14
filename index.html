@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>The Detective Case</title>
+<style>
+body{
+  background: linear-gradient(135deg, #061a44 0%, #0a2f7a 45%, #071a3a 100%);
+  color:yellow;
+  font-family:Arial;
+  margin:0;
+  padding:0;
+}
+.container{padding:20px}
+h1{text-align:center}
+button{
+  background:transparent;
+  border:2px solid yellow;
+  color:yellow;
+  padding:10px 20px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.card{
+  border:2px solid yellow;
+  padding:20px;
+  margin-top:15px;
+  display:inline-block;
+  min-width:120px;
+  text-align:center;
+  font-size:22px;
+  letter-spacing:2px;
+  background:rgba(19,43,85,0.9);
+  border-radius:10px;
+  box-shadow:0 0 12px rgba(255,255,0,0.25);
+}
+.hidden{display:none}
+.magnifier{
+  position:fixed;
+  right:15px;
+  top:20px;
+  font-size:60px;
+  opacity:0.75;
+  pointer-events:none;
+}
+.option{
+  display:block;
+  margin:8px 0;
+  padding:10px;
+  border:1px solid yellow;
+  cursor:pointer;
+  border-radius:6px;
+}
+.option:hover{
+  background:rgba(255,255,0,0.12);
+}
+#options{margin-top:10px}
+.suspect{
+  border:1px solid yellow;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  background:rgba(255,255,0,0.05);
+}
+</style>
+</head>
+<body>
+<div class="magnifier">🔍</div>
+
+<div class="container">
+<h1>The Detective Case</h1>
+
+<div id="intro">
+<h2>Case</h2>
+<p>Mysterious thefts of important documents are happening at Apple. Find out who the robber is.</p>
+
+<h2>Clues</h2>
+<p>4 cards were dropped in a hurry, cameras disabled, doors locked with no break-in, only staff had access, and only 3 people were inside.</p>
+
+<h2>Suspects</h2>
+
+<div class="suspect">
+<b>Mira Troy</b> – Senior executive and head of operations. She has master access to all systems and rooms in the building. Known for being extremely calm under pressure but highly controlling in decision-making. Loves green tea and prefers working alone in her private office. On the night of the theft, she claims she never left her office and was reviewing confidential reports. Her access level means she could disable systems without detection.
+</div>
+
+<div class="suspect">
+<b>Rita Mory</b> – Lead software engineer and one of the most brilliant coders in the company. She has deep knowledge of internal systems, encryption, and security bypass techniques. Known to be a coffee addict who often works from the café area rather than her desk. On the night of the theft, she was reportedly working on her laptop in the café, but no one directly verified her activity. She has the technical skill to manipulate digital systems remotely.
+</div>
+
+<div class="suspect">
+<b>Amit Royer</b> – Security guard responsible for monitoring CCTV and physical access points. He is loyal, disciplined, and rarely questions instructions. However, he does not understand English well, which sometimes causes communication gaps. He loves tea and is usually stationed near the surveillance room. On the night of the incident, he was watching the CCTV feed until it suddenly went black, after which no further logs were recorded.
+</div>
+
+<button onclick="startGame()">Next</button>
+</div>
+
+<div id="game" class="hidden">
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="cardContainer"></div>
+</div>
+
+<div id="end" class="hidden">
+<h2 id="endText"></h2>
+<button onclick="restartGame()">Play Again</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"Q1: What code was used? HELLO → OH LEL",opts:["Reversed all the letters","Put the last letter ahead, then swapped the now 3rd letter with the 4th letter","Replaced E with H"],ans:"Put the last letter ahead, then swapped the now 3rd letter with the 4th letter",card:"OH LEL"},
+{q:"Q2: What code was used? MY → YM",opts:["Replaced M with Y","Replaced Y with M","Reversed all the letters"],ans:"Reversed all the letters",card:"YM"},
+{q:"Q3: Decode ENMA",opts:["Name","Mena","Mean"],ans:"Name",card:"ENMA"},
+{q:"Q4: Decode SI IATMORYR. Who is the thief?",opts:["Mira Troy","Rita Mory","Amit Royer"],ans:"Rita Mory",card:"SI IATMORYR"}
+];
+
+let i=0;
+
+function startGame(){
+  i=0;
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('end').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  showQ();
+}
+
+function showQ(){
+  let q=questions[i];
+  document.getElementById('question').innerText=q.q;
+
+  let opts="";
+  q.opts.forEach(o=>{
+    opts+=`<div class='option' onclick="choose('${o}')">${o}</div>`;
+  });
+  document.getElementById('options').innerHTML=opts;
+
+  document.getElementById('cardContainer').innerHTML=
+    `<div class='card'>CARD<br>${q.card}</div>`;
+}
+
+function choose(ans){
+  if(ans!==questions[i].ans){
+    endGame(false);
+    return;
+  }
+  i++;
+  if(i>=questions.length){
+    endGame(true);
+  }else{
+    showQ();
+  }
+}
+
+function endGame(win){
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('end').classList.remove('hidden');
+  document.getElementById('endText').innerText=win?"You Caught the criminal":"The Criminal got away";
+}
+
+function restartGame(){
+  i=0;
+  document.getElementById('end').classList.add('hidden');
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
