@@ -3,110 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <title>The Detective Case</title>
-
 <style>
-body{margin:0;font-family:Arial;background:#0a1f44;color:yellow;text-align:center;}
-#container{width:80%;margin:auto;padding-left:120px;}
-.magnifier{position:fixed;left:10px;top:30%;font-size:90px;}
-.box{border:6px solid yellow;padding:25px;margin:20px;text-align:left;font-size:18px;}
-.clue{display:flex;gap:15px;margin:15px 0;align-items:center;}
-.clue span{font-size:35px;}
-.suspect-container{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
-.suspect-card{border:5px solid yellow;width:270px;padding:18px;border-radius:12px;background:#0f2c66;text-align:left;}
-button{background:yellow;color:#0a1f44;padding:12px 25px;font-size:18px;border:none;cursor:pointer;margin:15px;}
-.option{display:block;border:3px solid yellow;padding:12px;margin:10px auto;width:60%;cursor:pointer;}
-.hidden{display:none;}
-canvas{position:fixed;pointer-events:none;top:0;left:0;}
+body{
+  background: linear-gradient(135deg,#061a44,#0a2f7a,#071a3a);
+  color:yellow;
+  font-family:Arial;
+  margin:0;
+}
+.container{padding:20px; max-width:1000px; margin:auto}
+h1{text-align:center; letter-spacing:2px}
+
+.board{
+  background:rgba(0,0,0,0.25);
+  border:2px dashed rgba(255,255,0,0.4);
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+}
+
+/* SUSPECT PHOTOS */
+.photo{
+  width:140px;
+  height:170px;
+  background:#fff;
+  color:#111;
+  display:inline-block;
+  margin:12px;
+  transform:rotate(-3deg);
+  box-shadow:0 10px 20px rgba(0,0,0,0.6);
+  position:relative;
+  font-weight:bold;
+  text-align:center;
+  padding-top:105px;
+}
+.photo:before{
+  font-size:55px;
+  position:absolute;
+  top:25px; left:0; right:0;
+}
+.mira:before{content:"👩‍💼"}
+.rita:before{content:"👩‍💻"}
+.amit:before{content:"👮"}
+.pin{width:12px;height:12px;background:red;border-radius:50%;position:absolute;top:-6px;left:50%;}
+
+/* CLUE VISUAL BOXES */
+.clueBox{
+  background:rgba(255,255,255,0.1);
+  border-left:5px solid yellow;
+  padding:12px;
+  margin:12px 0;
+  font-size:18px;
+}
+
+/* SUSPECT FILE CARDS */
+.susCard{
+  background:#fffdf4;
+  color:#111;
+  border-radius:10px;
+  padding:15px;
+  margin:15px 0;
+  border:2px solid #d6c77c;
+  box-shadow:0 15px 25px rgba(0,0,0,0.6);
+}
+
+button{
+  background:transparent;
+  border:2px solid yellow;
+  color:yellow;
+  padding:10px 20px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.option{border:1px solid yellow;padding:10px;margin:8px 0;cursor:pointer}
+.option:hover{background:rgba(255,255,0,0.12)}
+.hidden{display:none}
+
+/* evidence cards */
+.card{
+  width:260px;height:300px;background:#fffdf4;color:#111;
+  border-radius:8px;border:2px solid #d6c77c;
+  box-shadow:0 18px 35px rgba(0,0,0,0.6);
+  position:relative;transform:rotate(-3deg);
+  font-family:"Courier New";
+  margin-top:20px;
+}
+.cardHeader{background:#e8d86c;text-align:center;padding:6px;font-weight:bold}
+.cardText{position:absolute;top:120px;width:100%;text-align:center;font-size:34px}
+.tape{width:70px;height:18px;background:rgba(255,255,200,0.6);position:absolute}
+.t1{top:-8px;left:10px;transform:rotate(-15deg)}
+.t2{top:-8px;right:10px;transform:rotate(15deg)}
+.fingerprint{position:absolute;bottom:8px;right:10px;font-size:30px;opacity:.25}
 </style>
 </head>
 
 <body>
-<div class="magnifier">🔍</div>
-<canvas id="confetti"></canvas>
-
-<div id="container">
-<h1>The Detective Case</h1>
+<div class="container">
+<h1>🕵️ THE DETECTIVE CASE</h1>
 
 <div id="intro">
-<p><b>Case –</b> Mysterious thefts of important documents are happening at Apple. Find out who the robber is.</p>
 
-<div class="box">
-<h2 style="text-align:center;">Clues</h2>
-<div class="clue"><span>🃏</span><p>At the robbery scene, 4 cards are found on the floor with something written on it. Evidently, they were dropped in a hurry. For, after them, there are muddy footprints hurrying away.</p></div>
-<div class="clue"><span>👩</span><p>The robber seems to be a woman as long strands of hair were found.</p></div>
-<div class="clue"><span>🔐</span><p>The 4 cards found had some kind of code which needed to be cracked in order to find the thief.</p></div>
-<div class="clue"><span>👥</span><p>There were 3 people in the office at the time of the theft.</p></div>
-<div class="clue"><span>📝</span><p>There was a card which said, “The code is a pattern.”</p></div>
+<div class="board">
+<div class="photo mira"><div class="pin"></div>Mira Troy</div>
+<div class="photo rita"><div class="pin"></div>Rita Mory</div>
+<div class="photo amit"><div class="pin"></div>Amit Royer</div>
 </div>
 
-<h2>Suspects</h2>
-<div class="suspect-container">
-<div class="suspect-card"><h3>🧑‍💼 Mira Troy</h3><p>Rita Mory’s boss. Reviews work done and has access to everything in the building. One of the senior most people. Loves green tea. She was utterly shocked.</p></div>
-<div class="suspect-card"><h3>👩‍💻 Rita Mory</h3><p>Brilliant coder. Coffee addict. Said she was in the cafe all the time and didn't hear anything until the alarm.</p></div>
-<div class="suspect-card"><h3>🛡️ Amit Royer</h3><p>Security guard. Watching CCTV until it went black. Sounded the alarm.</p></div>
-</div>
+<h2>📂 Case File</h2>
+<p>Mysterious thefts of important documents are happening at Apple. Your mission is to examine the evidence and identify the criminal.</p>
 
-<button onclick="startGame()">Next</button>
+<h2>🔎 Crime Scene Evidence</h2>
+
+<div class="clueBox">🃏 Four coded cards were discovered scattered on the floor. They were dropped in a hurry while escaping.</div>
+<div class="clueBox">💇‍♀️ Long strands of hair were discovered at the scene → The robber is a WOMAN.</div>
+<div class="clueBox">🔐 Security cameras were disabled BEFORE the theft.</div>
+<div class="clueBox">🚪 Doors were locked. No forced entry → Insider access.</div>
+<div class="clueBox">👥 Only THREE staff members were inside the office that night.</div>
+<div class="clueBox">🧠 One card stated: "THE CODE IS A PATTERN"</div>
+
+<h2>🧾 Suspect Files</h2>
+
+<div class="susCard">👩‍💼 <b>Mira Troy — Senior Manager</b><br>
+Has access to all departments and reviews work across the company. Known for drinking green tea. Claimed she was working inside her private office and was shocked when she heard the alarm.</div>
+
+<div class="susCard">👩‍💻 <b>Rita Mory — Expert Programmer</b><br>
+A brilliant coder who can hack almost anything. Coffee addict. Claimed she was working in the café and didn’t hear anything until the alarm sounded.</div>
+
+<div class="susCard">👮 <b>Amit Royer — Security Guard</b><br>
+Has full access to the security cameras. Loyal and faithful. Said he was monitoring CCTV until the screens suddenly went black, then triggered the alarm.</div>
+
+<button onclick="startGame()">Start Investigation</button>
 </div>
 
 <div id="game" class="hidden">
 <h2 id="question"></h2>
 <div id="options"></div>
-<div id="card"></div>
+<div id="cardContainer"></div>
 </div>
 
 <div id="end" class="hidden">
-<h1 id="endText"></h1>
-<button onclick="location.reload()">Play Again</button>
+<h2 id="endText"></h2>
+<button onclick="restartGame()">Play Again</button>
 </div>
 </div>
 
 <script>
-// FULL QUESTIONS EXACT TEXT
 const questions=[
-{
-q:"Question 1 - What code did the robber use to code this word on Card 1, if the coded version is LEL OH and the uncoded version is HELLO?",
-card:"Card 1 - LEL OH",
-options:["Reversed all the letters","Move the first letter to the end Swap the 2nd and 3rd letters","Replaced E with H"],
-correct:1
-},
-{
-q:"Question 2 - What code did the robber use to code the word on Card 2, if the coded version is YM and the uncoded version is MY?",
-card:"Card 2 - YM",
-options:["Replaced M with Y","Replaced Y with M","Reversed all the letters"],
-correct:2
-},
-{
-q:"Question 3 - The code is a pattern. If this is true, then what is the uncoded word for Card 3’s coded word, AEMN?",
-card:"Card 3 - AEMN",
-options:["Name","Mena","Mean"],
-correct:0
-},
-{
-q:"Question 4 - Now that you know the code, uncode what is written on Card 4. If you finish this, you will be able to find the thief.",
-card:"Card 4 - SI IATMORYR",
-options:["Is Rita Mory","Is Mira Troy","Is Amit Royer"],
-correct:0
-}
+{q:"Q1 HELLO → OH LEL",opts:["Reversed","Put last letter ahead & swap 3rd/4th","Replace E"],ans:"Put last letter ahead & swap 3rd/4th",card:"OH LEL"},
+{q:"Q2 MY → YM",opts:["Replace M","Replace Y","Reversed"],ans:"Reversed",card:"YM"},
+{q:"Q3 Decode ENMA",opts:["Name","Mena","Mean"],ans:"Name",card:"ENMA"},
+{q:"Q4 Decode SI IATMORYR",opts:["Mira Troy","Rita Mory","Amit Royer"],ans:"Rita Mory",card:"SI IATMORYR"}
 ];
 
-let index=0;
-
-// rainbow confetti
-const canvas=document.getElementById("confetti");
-const ctx=canvas.getContext("2d");
-canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-const colors=["#ff0000","#ff7f00","#ffff00","#00ff00","#00ffff","#0000ff","#8b00ff"];
-let confetti=[];
-function makeConfetti(){confetti=[];for(let i=0;i<200;i++){confetti.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,size:Math.random()*8+6,speed:Math.random()*3+2,color:colors[Math.floor(Math.random()*colors.length)],angle:Math.random()*360});}}
-function drawConfetti(){ctx.clearRect(0,0,canvas.width,canvas.height);confetti.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle*Math.PI/180);ctx.fillStyle=c.color;ctx.fillRect(-c.size/2,-c.size/4,c.size,c.size/2);ctx.restore();c.y+=c.speed;c.angle+=2;});requestAnimationFrame(drawConfetti);}
-drawConfetti();
-
-function startGame(){document.getElementById("intro").classList.add("hidden");document.getElementById("game").classList.remove("hidden");showQuestion();}
-function showQuestion(){let q=questions[index];document.getElementById("question").innerText=q.q;document.getElementById("card").innerText=q.card;let optDiv=document.getElementById("options");optDiv.innerHTML="";q.options.forEach((opt,i)=>{let div=document.createElement("div");div.className="option";div.innerText=opt;div.onclick=()=>checkAnswer(i);optDiv.appendChild(div);});}
-function checkAnswer(choice){if(choice===questions[index].correct){makeConfetti();index++;if(index>=questions.length) winGame();else setTimeout(showQuestion,800);}else loseGame();}
-function winGame(){document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");document.getElementById("endText").innerText="You Caught the Criminal!";}
-function loseGame(){document.getElementById("game").classList.add("hidden");document.getElementById("end").classList.remove("hidden");document.getElementById("endText").innerText="The Criminal got away!";}
+let i=0;
+function startGame(){intro.classList.add('hidden');game.classList.remove('hidden');showQ()}
+function showQ(){
+let q=questions[i];question.innerText=q.q;
+options.innerHTML=q.opts.map(o=>`<div class='option' onclick="choose('${o}')">${o}</div>`).join('');
+cardContainer.innerHTML=`<div class='card'><div class='tape t1'></div><div class='tape t2'></div><div class='cardHeader'>CRIME SCENE EVIDENCE</div><div class='cardText'>${q.card}</div><div class='fingerprint'>🌀</div></div>`;
+}
+function choose(a){if(a!==questions[i].ans){endGame(false);return;}i++; if(i>=questions.length)endGame(true); else showQ();}
+function endGame(w){game.classList.add('hidden');end.classList.remove('hidden');endText.innerText=w?"You Caught the Criminal! 🎉":"The Criminal Got Away 😢";}
+function restartGame(){location.reload();}
 </script>
+
 </body>
 </html>
